@@ -25,7 +25,7 @@ import {
 import { pageHead } from "@/lib/seo";
 import { useOAuthErrorToast } from "@/lib/use-oauth-error";
 import { z } from "@/lib/zod";
-export const Route = createFileRoute("/{-$locale}/_auth/login")({
+export const Route = createFileRoute("/{-$locale}/_auth/login/")({
 	head: pageHead("titles.login", "/login", { noindex: true }),
 	validateSearch: (s: Record<string, unknown>) => ({
 		ref: s.ref === "profile" ? ("profile" as const) : undefined,
@@ -153,19 +153,17 @@ function LoginPage() {
 				password: data.password,
 			});
 			if (r.error) {
-				if (
-					r.error.code === "TWO_FACTOR_REQUIRED" ||
-					r.error.message?.toLowerCase().includes("factor")
-				) {
-					navigate({ to: "/login/mfa" as never });
-					return;
-				}
 				if (r.error.code === "EMAIL_NOT_VERIFIED") {
 					setUnverifiedEmail(data.email);
 					fail(t("emailNotVerifiedHint"));
 					return;
 				}
 				fail(humanizeError(r.error.message ?? t("wrongEmailOrPassword")));
+				return;
+			}
+			// With 2FA on, better-auth answers 200 with no session until the code is verified.
+			if ("twoFactorRedirect" in r.data && r.data.twoFactorRedirect) {
+				navigate({ to: "/login/mfa" as never });
 				return;
 			}
 			toast.success(t("loggedInSuccess"));

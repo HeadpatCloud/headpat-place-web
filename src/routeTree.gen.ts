@@ -20,7 +20,6 @@ import { Route as Char123LocaleChar125AdminIndexRouteImport } from './routes/{-$
 import { Route as Char123LocaleChar125AppIndexRouteImport } from './routes/{-$locale}/_app/index'
 import { Route as Char123LocaleChar125AuthRegisterRouteImport } from './routes/{-$locale}/_auth/register'
 import { Route as Char123LocaleChar125AuthLogoutRouteImport } from './routes/{-$locale}/_auth/logout'
-import { Route as Char123LocaleChar125AuthLoginRouteImport } from './routes/{-$locale}/_auth/login'
 import { Route as Char123LocaleChar125AuthForgotPasswordRouteImport } from './routes/{-$locale}/_auth/forgot-password'
 import { Route as Char123LocaleChar125AppUsersRouteImport } from './routes/{-$locale}/_app/users'
 import { Route as Char123LocaleChar125AppSupportRouteImport } from './routes/{-$locale}/_app/support'
@@ -43,6 +42,7 @@ import { Route as Char123LocaleChar125AdminChangelogIndexRouteImport } from './r
 import { Route as Char123LocaleChar125AdminAuditIndexRouteImport } from './routes/{-$locale}/admin/audit/index'
 import { Route as Char123LocaleChar125AdminApiKeysIndexRouteImport } from './routes/{-$locale}/admin/api-keys/index'
 import { Route as Char123LocaleChar125AdminAnnouncementsIndexRouteImport } from './routes/{-$locale}/admin/announcements/index'
+import { Route as Char123LocaleChar125AuthLoginIndexRouteImport } from './routes/{-$locale}/_auth/login/index'
 import { Route as Char123LocaleChar125AppLegalIndexRouteImport } from './routes/{-$locale}/_app/legal/index'
 import { Route as Char123LocaleChar125AppGalleryIndexRouteImport } from './routes/{-$locale}/_app/gallery/index'
 import { Route as Char123LocaleChar125AppEventsIndexRouteImport } from './routes/{-$locale}/_app/events/index'
@@ -144,12 +144,6 @@ const Char123LocaleChar125AuthLogoutRoute =
   Char123LocaleChar125AuthLogoutRouteImport.update({
     id: '/logout',
     path: '/logout',
-    getParentRoute: () => Char123LocaleChar125AuthRoute,
-  } as any)
-const Char123LocaleChar125AuthLoginRoute =
-  Char123LocaleChar125AuthLoginRouteImport.update({
-    id: '/login',
-    path: '/login',
     getParentRoute: () => Char123LocaleChar125AuthRoute,
   } as any)
 const Char123LocaleChar125AuthForgotPasswordRoute =
@@ -284,6 +278,12 @@ const Char123LocaleChar125AdminAnnouncementsIndexRoute =
     path: '/announcements/',
     getParentRoute: () => Char123LocaleChar125AdminRoute,
   } as any)
+const Char123LocaleChar125AuthLoginIndexRoute =
+  Char123LocaleChar125AuthLoginIndexRouteImport.update({
+    id: '/login/',
+    path: '/login/',
+    getParentRoute: () => Char123LocaleChar125AuthRoute,
+  } as any)
 const Char123LocaleChar125AppLegalIndexRoute =
   Char123LocaleChar125AppLegalIndexRouteImport.update({
     id: '/legal/',
@@ -388,9 +388,9 @@ const Char123LocaleChar125AdminAnnouncementsAnnouncementIdRoute =
   } as any)
 const Char123LocaleChar125AuthLoginMfaRoute =
   Char123LocaleChar125AuthLoginMfaRouteImport.update({
-    id: '/mfa',
-    path: '/mfa',
-    getParentRoute: () => Char123LocaleChar125AuthLoginRoute,
+    id: '/login/mfa',
+    path: '/login/mfa',
+    getParentRoute: () => Char123LocaleChar125AuthRoute,
   } as any)
 const Char123LocaleChar125AuthIVerifyEmailRoute =
   Char123LocaleChar125AuthIVerifyEmailRouteImport.update({
@@ -546,7 +546,6 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/support': typeof Char123LocaleChar125AppSupportRoute
   '/{-$locale}/users': typeof Char123LocaleChar125AppUsersRoute
   '/{-$locale}/forgot-password': typeof Char123LocaleChar125AuthForgotPasswordRoute
-  '/{-$locale}/login': typeof Char123LocaleChar125AuthLoginRouteWithChildren
   '/{-$locale}/logout': typeof Char123LocaleChar125AuthLogoutRoute
   '/{-$locale}/register': typeof Char123LocaleChar125AuthRegisterRoute
   '/{-$locale}/': typeof Char123LocaleChar125AppIndexRoute
@@ -585,6 +584,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/events/': typeof Char123LocaleChar125AppEventsIndexRoute
   '/{-$locale}/gallery/': typeof Char123LocaleChar125AppGalleryIndexRoute
   '/{-$locale}/legal/': typeof Char123LocaleChar125AppLegalIndexRoute
+  '/{-$locale}/login/': typeof Char123LocaleChar125AuthLoginIndexRoute
   '/{-$locale}/admin/announcements/': typeof Char123LocaleChar125AdminAnnouncementsIndexRoute
   '/{-$locale}/admin/api-keys/': typeof Char123LocaleChar125AdminApiKeysIndexRoute
   '/{-$locale}/admin/audit/': typeof Char123LocaleChar125AdminAuditIndexRoute
@@ -619,7 +619,6 @@ export interface FileRoutesByTo {
   '/{-$locale}/support': typeof Char123LocaleChar125AppSupportRoute
   '/{-$locale}/users': typeof Char123LocaleChar125AppUsersRoute
   '/{-$locale}/forgot-password': typeof Char123LocaleChar125AuthForgotPasswordRoute
-  '/{-$locale}/login': typeof Char123LocaleChar125AuthLoginRouteWithChildren
   '/{-$locale}/logout': typeof Char123LocaleChar125AuthLogoutRoute
   '/{-$locale}/register': typeof Char123LocaleChar125AuthRegisterRoute
   '/{-$locale}/admin': typeof Char123LocaleChar125AdminIndexRoute
@@ -657,6 +656,7 @@ export interface FileRoutesByTo {
   '/{-$locale}/events': typeof Char123LocaleChar125AppEventsIndexRoute
   '/{-$locale}/gallery': typeof Char123LocaleChar125AppGalleryIndexRoute
   '/{-$locale}/legal': typeof Char123LocaleChar125AppLegalIndexRoute
+  '/{-$locale}/login': typeof Char123LocaleChar125AuthLoginIndexRoute
   '/{-$locale}/admin/announcements': typeof Char123LocaleChar125AdminAnnouncementsIndexRoute
   '/{-$locale}/admin/api-keys': typeof Char123LocaleChar125AdminApiKeysIndexRoute
   '/{-$locale}/admin/audit': typeof Char123LocaleChar125AdminAuditIndexRoute
@@ -696,7 +696,6 @@ export interface FileRoutesById {
   '/{-$locale}/_app/support': typeof Char123LocaleChar125AppSupportRoute
   '/{-$locale}/_app/users': typeof Char123LocaleChar125AppUsersRoute
   '/{-$locale}/_auth/forgot-password': typeof Char123LocaleChar125AuthForgotPasswordRoute
-  '/{-$locale}/_auth/login': typeof Char123LocaleChar125AuthLoginRouteWithChildren
   '/{-$locale}/_auth/logout': typeof Char123LocaleChar125AuthLogoutRoute
   '/{-$locale}/_auth/register': typeof Char123LocaleChar125AuthRegisterRoute
   '/{-$locale}/_app/': typeof Char123LocaleChar125AppIndexRoute
@@ -735,6 +734,7 @@ export interface FileRoutesById {
   '/{-$locale}/_app/events/': typeof Char123LocaleChar125AppEventsIndexRoute
   '/{-$locale}/_app/gallery/': typeof Char123LocaleChar125AppGalleryIndexRoute
   '/{-$locale}/_app/legal/': typeof Char123LocaleChar125AppLegalIndexRoute
+  '/{-$locale}/_auth/login/': typeof Char123LocaleChar125AuthLoginIndexRoute
   '/{-$locale}/admin/announcements/': typeof Char123LocaleChar125AdminAnnouncementsIndexRoute
   '/{-$locale}/admin/api-keys/': typeof Char123LocaleChar125AdminApiKeysIndexRoute
   '/{-$locale}/admin/audit/': typeof Char123LocaleChar125AdminAuditIndexRoute
@@ -773,7 +773,6 @@ export interface FileRouteTypes {
     | '/{-$locale}/support'
     | '/{-$locale}/users'
     | '/{-$locale}/forgot-password'
-    | '/{-$locale}/login'
     | '/{-$locale}/logout'
     | '/{-$locale}/register'
     | '/{-$locale}/'
@@ -812,6 +811,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/events/'
     | '/{-$locale}/gallery/'
     | '/{-$locale}/legal/'
+    | '/{-$locale}/login/'
     | '/{-$locale}/admin/announcements/'
     | '/{-$locale}/admin/api-keys/'
     | '/{-$locale}/admin/audit/'
@@ -846,7 +846,6 @@ export interface FileRouteTypes {
     | '/{-$locale}/support'
     | '/{-$locale}/users'
     | '/{-$locale}/forgot-password'
-    | '/{-$locale}/login'
     | '/{-$locale}/logout'
     | '/{-$locale}/register'
     | '/{-$locale}/admin'
@@ -884,6 +883,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/events'
     | '/{-$locale}/gallery'
     | '/{-$locale}/legal'
+    | '/{-$locale}/login'
     | '/{-$locale}/admin/announcements'
     | '/{-$locale}/admin/api-keys'
     | '/{-$locale}/admin/audit'
@@ -922,7 +922,6 @@ export interface FileRouteTypes {
     | '/{-$locale}/_app/support'
     | '/{-$locale}/_app/users'
     | '/{-$locale}/_auth/forgot-password'
-    | '/{-$locale}/_auth/login'
     | '/{-$locale}/_auth/logout'
     | '/{-$locale}/_auth/register'
     | '/{-$locale}/_app/'
@@ -961,6 +960,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/_app/events/'
     | '/{-$locale}/_app/gallery/'
     | '/{-$locale}/_app/legal/'
+    | '/{-$locale}/_auth/login/'
     | '/{-$locale}/admin/announcements/'
     | '/{-$locale}/admin/api-keys/'
     | '/{-$locale}/admin/audit/'
@@ -1065,13 +1065,6 @@ declare module '@tanstack/react-router' {
       path: '/logout'
       fullPath: '/{-$locale}/logout'
       preLoaderRoute: typeof Char123LocaleChar125AuthLogoutRouteImport
-      parentRoute: typeof Char123LocaleChar125AuthRoute
-    }
-    '/{-$locale}/_auth/login': {
-      id: '/{-$locale}/_auth/login'
-      path: '/login'
-      fullPath: '/{-$locale}/login'
-      preLoaderRoute: typeof Char123LocaleChar125AuthLoginRouteImport
       parentRoute: typeof Char123LocaleChar125AuthRoute
     }
     '/{-$locale}/_auth/forgot-password': {
@@ -1228,6 +1221,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125AdminAnnouncementsIndexRouteImport
       parentRoute: typeof Char123LocaleChar125AdminRoute
     }
+    '/{-$locale}/_auth/login/': {
+      id: '/{-$locale}/_auth/login/'
+      path: '/login'
+      fullPath: '/{-$locale}/login/'
+      preLoaderRoute: typeof Char123LocaleChar125AuthLoginIndexRouteImport
+      parentRoute: typeof Char123LocaleChar125AuthRoute
+    }
     '/{-$locale}/_app/legal/': {
       id: '/{-$locale}/_app/legal/'
       path: '/legal'
@@ -1349,10 +1349,10 @@ declare module '@tanstack/react-router' {
     }
     '/{-$locale}/_auth/login/mfa': {
       id: '/{-$locale}/_auth/login/mfa'
-      path: '/mfa'
+      path: '/login/mfa'
       fullPath: '/{-$locale}/login/mfa'
       preLoaderRoute: typeof Char123LocaleChar125AuthLoginMfaRouteImport
-      parentRoute: typeof Char123LocaleChar125AuthLoginRoute
+      parentRoute: typeof Char123LocaleChar125AuthRoute
     }
     '/{-$locale}/_auth/i/verify-email': {
       id: '/{-$locale}/_auth/i/verify-email'
@@ -1633,36 +1633,20 @@ const Char123LocaleChar125AppRouteWithChildren =
     Char123LocaleChar125AppRouteChildren,
   )
 
-interface Char123LocaleChar125AuthLoginRouteChildren {
-  Char123LocaleChar125AuthLoginMfaRoute: typeof Char123LocaleChar125AuthLoginMfaRoute
-}
-
-const Char123LocaleChar125AuthLoginRouteChildren: Char123LocaleChar125AuthLoginRouteChildren =
-  {
-    Char123LocaleChar125AuthLoginMfaRoute:
-      Char123LocaleChar125AuthLoginMfaRoute,
-  }
-
-const Char123LocaleChar125AuthLoginRouteWithChildren =
-  Char123LocaleChar125AuthLoginRoute._addFileChildren(
-    Char123LocaleChar125AuthLoginRouteChildren,
-  )
-
 interface Char123LocaleChar125AuthRouteChildren {
   Char123LocaleChar125AuthForgotPasswordRoute: typeof Char123LocaleChar125AuthForgotPasswordRoute
-  Char123LocaleChar125AuthLoginRoute: typeof Char123LocaleChar125AuthLoginRouteWithChildren
   Char123LocaleChar125AuthLogoutRoute: typeof Char123LocaleChar125AuthLogoutRoute
   Char123LocaleChar125AuthRegisterRoute: typeof Char123LocaleChar125AuthRegisterRoute
   Char123LocaleChar125AuthIResetPasswordRoute: typeof Char123LocaleChar125AuthIResetPasswordRoute
   Char123LocaleChar125AuthIVerifyEmailRoute: typeof Char123LocaleChar125AuthIVerifyEmailRoute
+  Char123LocaleChar125AuthLoginMfaRoute: typeof Char123LocaleChar125AuthLoginMfaRoute
+  Char123LocaleChar125AuthLoginIndexRoute: typeof Char123LocaleChar125AuthLoginIndexRoute
 }
 
 const Char123LocaleChar125AuthRouteChildren: Char123LocaleChar125AuthRouteChildren =
   {
     Char123LocaleChar125AuthForgotPasswordRoute:
       Char123LocaleChar125AuthForgotPasswordRoute,
-    Char123LocaleChar125AuthLoginRoute:
-      Char123LocaleChar125AuthLoginRouteWithChildren,
     Char123LocaleChar125AuthLogoutRoute: Char123LocaleChar125AuthLogoutRoute,
     Char123LocaleChar125AuthRegisterRoute:
       Char123LocaleChar125AuthRegisterRoute,
@@ -1670,6 +1654,10 @@ const Char123LocaleChar125AuthRouteChildren: Char123LocaleChar125AuthRouteChildr
       Char123LocaleChar125AuthIResetPasswordRoute,
     Char123LocaleChar125AuthIVerifyEmailRoute:
       Char123LocaleChar125AuthIVerifyEmailRoute,
+    Char123LocaleChar125AuthLoginMfaRoute:
+      Char123LocaleChar125AuthLoginMfaRoute,
+    Char123LocaleChar125AuthLoginIndexRoute:
+      Char123LocaleChar125AuthLoginIndexRoute,
   }
 
 const Char123LocaleChar125AuthRouteWithChildren =
