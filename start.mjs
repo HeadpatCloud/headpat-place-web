@@ -114,7 +114,8 @@ function compressBuffer(buf, encoding) {
 }
 
 function isPathAllowed(pathname) {
-  if (pathname.includes("/.")) return false;
+  // .well-known holds the app association files iOS and Android fetch.
+  if (pathname.replace(/^\/\.well-known\//, "/").includes("/.")) return false;
   if (pathname.endsWith(".map")) return false;
   return true;
 }
@@ -133,7 +134,11 @@ function tryServeStatic(req, res) {
   if (!stat.isFile()) return false;
 
   const ext = extname(filePath);
-  const contentType = MIME_TYPES[ext] || "application/octet-stream";
+  // Apple requires JSON for this file, which has no extension.
+  const contentType =
+    url.pathname === "/.well-known/apple-app-site-association"
+      ? "application/json"
+      : MIME_TYPES[ext] || "application/octet-stream";
 
   const headers = {
     "Content-Type": contentType,
